@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cổng dữ liệu doanh nghiệp – Khu kinh tế Dung Quất</title>
+<meta name="description" content="Tra cứu, thống kê doanh nghiệp và dự án đầu tư tại Khu kinh tế Dung Quất và các KCN.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#"><span class="logo">DQ</span><span><b>Dung Quất Invest Data</b><small>Cơ sở dữ liệu doanh nghiệp &amp; dự án</small></span></a>
+    <nav>
+      <a href="#tongquan">Tổng quan</a><a href="#bieudo">Biểu đồ</a><a href="#danhsach">Danh sách</a>
+    </nav>
+    <button id="refresh" class="btn ghost" title="Tải lại dữ liệu mới nhất từ Google Sheets">⟳ Cập nhật</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Doanh nghiệp &amp; dự án đầu tư<br><span>Khu kinh tế Dung Quất – Quảng Ngãi</span></h1>
+    <p>Tra cứu nhanh thông tin vốn đầu tư, ngành nghề, lao động và tình trạng hoạt động của doanh nghiệp.</p>
+    <div class="herosearch"><input id="heroq" type="search" placeholder="Tìm theo tên doanh nghiệp, nhà đầu tư, dự án, mã số thuế…" autocomplete="off"></div>
+    <div id="src" class="src"></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section id="tongquan"><div id="kpis" class="kpis"></div></section>
+
+  <section id="bieudo" class="grid2">
+    <div class="card"><h3>Số dự án theo khu công nghiệp</h3><div id="chZone"></div></div>
+    <div class="card"><h3>Nhóm ngành</h3><div id="chGroup" class="donutbox"></div></div>
+    <div class="card"><h3>Nhà đầu tư trong nước / nước ngoài</h3><div id="chOrigin" class="donutbox"></div></div>
+    <div class="card"><h3>Tình trạng hoạt động</h3><div id="chStatus"></div></div>
+    <div class="card wide"><h3>Top 10 dự án theo vốn đầu tư (tỷ đồng)</h3><div id="chTop"></div></div>
+    <div class="card wide"><h3>Số dự án theo năm cấp phép</h3><div id="chYear" class="cols"></div></div>
+  </section>
+
+  <section id="danhsach" class="card list">
+    <div class="listhead">
+      <h2>Danh sách doanh nghiệp <span id="count"></span></h2>
+      <div class="actions"><button id="reset" class="btn ghost">Xoá bộ lọc</button><button id="export" class="btn">⬇ Xuất CSV</button></div>
+    </div>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Tìm kiếm…">
+      <select id="fZone"></select><select id="fGroup"></select><select id="fOrigin"></select><select id="fStatus"></select>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th data-k="name">Doanh nghiệp</th><th data-k="project">Dự án</th><th data-k="zone">KCN</th>
+          <th data-k="group">Nhóm ngành</th><th data-k="capital" class="r">Vốn ĐT (tỷ đồng)</th>
+          <th data-k="labor" class="r">Lao động</th><th data-k="status">Tình trạng</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="pager"><button id="prev" class="btn ghost">‹ Trước</button><span id="pg"></span><button id="next" class="btn ghost">Sau ›</button></div>
+  </section>
+</main>
+
+<footer><div class="wrap">Dữ liệu từ Google Sheets · Dung Quất Invest Data</div></footer>
+
+<div id="modal" class="modal" hidden><div class="dlg"><button class="x" id="close">×</button><div id="detail"></div></div></div>
+
+<script src="snapshot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
