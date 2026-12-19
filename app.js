@@ -73,7 +73,7 @@ function render(){
  const pages=Math.max(1,Math.ceil(view.length/PER));page=Math.min(page,pages);
  $('count').textContent=`(${fmt(view.length)} kết quả)`;
  const rows=view.slice((page-1)*PER,page*PER);
- $('tbody').innerHTML=rows.length?rows.map(x=>`<tr data-i="${ALL.indexOf(x)}"><td><div class="n">${esc(x.name)}</div><div class="sub">${esc(x.investor)}</div></td><td>${esc(x.project)}</td><td>${esc(x.zone)}</td><td>${esc(x.group)}</td><td class="r">${fmt(x.capital,1)}</td><td class="r">${fmt(x.labor)}</td><td>${statusTag(x.status)}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">Không tìm thấy kết quả phù hợp</td></tr>`;
+ $('tbody').innerHTML=rows.length?rows.map(x=>`<tr data-i="${ALL.indexOf(x)}"><td class="nm"><div class="n">${esc(x.name)}</div><div class="sub">${esc(x.investor)}</div></td><td data-l="Dự án">${esc(x.project)}</td><td data-l="KCN">${esc(x.zone)}</td><td data-l="Nhóm ngành">${esc(x.group)}</td><td class="r" data-l="Vốn ĐT (tỷ đồng)">${fmt(x.capital,1)}</td><td class="r" data-l="Lao động">${fmt(x.labor)}</td><td data-l="Tình trạng">${statusTag(x.status)}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">Không tìm thấy kết quả phù hợp</td></tr>`;
  $('pg').textContent=`Trang ${page} / ${pages}`;$('prev').disabled=page<=1;$('next').disabled=page>=pages;
  document.querySelectorAll('th').forEach(th=>th.className=(th.className.replace(/s-\w+/,'')+(th.dataset.k==sort.k?(sort.d>0?' s-asc':' s-desc'):'')).trim())}
 
